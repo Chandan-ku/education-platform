@@ -1,0 +1,78 @@
+﻿export const API_CONFIG = {
+  BASE_URL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080',
+  TIMEOUT: 30000,
+  ENDPOINTS: {
+    AUTH: {
+      REGISTER: '/api/auth/register',
+      LOGIN: '/api/auth/login',
+    },
+    USERS: '/api/users',
+    STUDENTS: {
+      BASE: '/api/students',
+      BY_ID: (id: number) => `/api/students/${id}`,
+      BY_ENROLLMENT: (enrollmentNumber: string) => `/api/students/enrollment/${enrollmentNumber}`,
+      DASHBOARD: (studentId: number) => `/api/students/${studentId}/dashboard`,
+    },
+    COLLEGES: {
+      BASE: '/api/colleges',
+      BY_ID: (id: number) => `/api/colleges/${id}`,
+      APPROVE: (id: number) => `/api/colleges/${id}/approve`,
+    },
+    COURSES: {
+      BASE: '/api/courses',
+      BY_ID: (id: number) => `/api/courses/${id}`,
+      BY_COLLEGE: (collegeId: number) => `/api/courses/college/${collegeId}`,
+    },
+    ENROLLMENTS: {
+      ENROLL: '/api/enrollments/enroll',
+      STUDENT_COURSES: (studentId: number) => `/api/enrollments/student/${studentId}/courses`,
+      COURSE_STUDENTS: (courseId: number) => `/api/enrollments/course/${courseId}/students`,
+      DROP: '/api/enrollments/drop',
+      STATUS: (studentId: number, courseId: number) => `/api/enrollments/status/${studentId}/${courseId}`,
+    },
+    FEES: {
+      BASE: '/api/fees',
+      ASSIGN: '/api/fees/assign',
+      PAY: '/api/fees/pay',
+      STATUS: (studentId: number) => `/api/fees/status/${studentId}`,
+      STUDENT: (studentId: number) => `/api/fees/student/${studentId}`,
+    },
+    MARKS: {
+      BASE: '/api/marks',
+      BY_STUDENT: (studentId: number, semester: number) => `/api/marks/${studentId}/${semester}`,
+    },
+    RESULTS: {
+      BASE: '/api/results',
+      BY_STUDENT: (studentId: number) => `/api/results/student/${studentId}`,
+    },
+    EXAMS: {
+      BASE: '/api/exams',
+      BY_SEMESTER: (semesterId: number) => `/api/exams/semester/${semesterId}`,
+    },
+    SEMESTERS: {
+      BASE: '/api/semesters',
+      BY_STUDENT: (studentId: number) => `/api/semesters/student/${studentId}`,
+    },
+    ADMIN: {
+      DASHBOARD_COLLEGES: '/api/admin/colleges',
+      DASHBOARD_USERS: '/api/admin/users',
+      DASHBOARD_COURSES: '/api/admin/courses',
+      REPORTS: '/api/admin/reports',
+      STUDENTS_ALL: '/api/admin/students',
+      STUDENTS_BY_ID: (id: number) => `/api/admin/students/${id}`,
+      STUDENTS_UPDATE: (id: number) => `/api/admin/students/${id}`,
+      STUDENTS_DELETE: (id: number) => `/api/admin/students/${id}`,
+      COLLEGES_APPROVAL_ALL: '/api/admin/colleges/approval/all',
+      COLLEGES_APPROVAL_BY_ID: (id: number) => `/api/admin/colleges/approval/${id}`,
+      COLLEGES_APPROVE: (id: number) => `/api/admin/colleges/${id}/approve`,
+      COLLEGES_REJECT: (id: number) => `/api/admin/colleges/${id}/reject`,
+      COLLEGES_PENDING: '/api/admin/colleges/approval/pending',
+      COLLEGES_APPROVED: '/api/admin/colleges/approval/approved',
+      ENROLLMENTS_ALL: '/api/admin/enrollments',
+      ENROLLMENTS_BY_STUDENT: (studentId: number) => `/api/admin/enrollments/student/${studentId}`,
+      ENROLLMENTS_BY_COURSE: (courseId: number) => `/api/admin/enrollments/course/${courseId}`,
+      ENROLLMENTS_UPDATE_STATUS: (id: number) => `/api/admin/enrollments/${id}/status`,
+      ENROLLMENTS_DELETE: (id: number) => `/api/admin/enrollments/${id}`,
+    },
+  },
+};
